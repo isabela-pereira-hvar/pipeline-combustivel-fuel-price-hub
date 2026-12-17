@@ -59,6 +59,40 @@ services:
     command: -c "airflow scheduler & exec airflow webserver"
     restart: unless-stopped
 
+  redis:
+    image: redis:7-alpine
+    container_name: redis_combustivel
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: api_combustivel
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: ${DATABASE_URL:-mysql+aiomysql://airflow_app:${MYSQL_PASSWORD}@mysql-db:3306/db_combustivel}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
 volumes:
   mysql_data:
   airflow_data:
+  redis_data:

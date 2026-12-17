@@ -9,7 +9,9 @@ settings = get_settings()
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="API corporativa para consulta, ingestão e monitoramento de preços de combustíveis.",
+    description=(
+        "API corporativa para consulta, ingestão e monitoramento de preços de combustíveis."
+    ),
 )
 
 
@@ -21,4 +23,3 @@ async def health_check() -> dict[str, str]:
         "environment": settings.ENVIRONMENT,
         "version": settings.APP_VERSION,
     }
-

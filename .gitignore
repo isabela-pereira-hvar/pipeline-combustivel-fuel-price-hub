@@ -1,0 +1,30 @@
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Dados e logs locais do Airflow
+data/
+logs/
+
+# Python e ambientes virtuais
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Caches de ferramentas e testes
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Banco local SQLite e sistema
+*.db
+*.sqlite3
+.DS_Store
+Thumbs.db
+

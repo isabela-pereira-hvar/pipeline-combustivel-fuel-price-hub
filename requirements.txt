@@ -1,0 +1,4 @@
+pyarrow
+pytest
+apache-airflow-providers-mysql
+mysqlclient
